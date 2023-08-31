@@ -1,0 +1,1 @@
+12:44:27 WARN  - OatPolicyVerifyAnalyser	third_party_libavif/	LICENSEFILE	LICENSE	BSD-2-Clause	
