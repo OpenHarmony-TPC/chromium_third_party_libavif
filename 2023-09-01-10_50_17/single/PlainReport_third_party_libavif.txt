@@ -1,11 +1,10 @@
 
-Invalid File Type Total Count: 6
-Name:	Invalid File Type	Content:	binary	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/tests/data/io/cosmos1650_yuv444_10bpc_p3pq.avif
-Name:	Invalid File Type	Content:	binary	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/tests/data/io/kodim03_yuv420_8bpc.avif
-Name:	Invalid File Type	Content:	binary	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/README.OpenSource
-Name:	Invalid File Type	Content:	binary	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/tests/data/io/kodim23_yuv420_8bpc.avif
+Invalid File Type Total Count: 5
 Name:	Invalid File Type	Content:	archive	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/android_jni/gradle/wrapper/gradle-wrapper.jar
 Name:	Invalid File Type	Content:	binary	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/tests/data/cosmos1650_yuv444_10bpc_p3pq.y4m
+Name:	Invalid File Type	Content:	binary	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/tests/data/io/cosmos1650_yuv444_10bpc_p3pq.avif
+Name:	Invalid File Type	Content:	binary	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/tests/data/io/kodim03_yuv420_8bpc.avif
+Name:	Invalid File Type	Content:	binary	Line:	0	Project:	third_party_libavif	File:	E:/code/chromium_third_party_libavif/tests/data/io/kodim23_yuv420_8bpc.avif
 
 License Not Compatible Total Count: 0
 
