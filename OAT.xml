@@ -7,26 +7,22 @@
         </policylist>
         <filefilterlist>
             <filefilter name="defaultPolicyFilter"
-                desc="Filters for compatibility,license header policies">
-                <filteritem type="filepath" name="third_party/llvm-10.0/llvm/include/llvm/Support/LICENSE.TXT"
-                    desc="" />
-                <filteritem type="filepath" name="third_party/SPIRV-Tools/BUILD.bazel"
-                    desc="" />
-                <filteritem type="filepath" name="third_party/llvm-subzero/LICENSE.TXT"
-                    desc="" />
-                <filteritem type="filepath" name="third_party/subzero/LICENSE.TXT"
-                    desc="" />
-                <filteritem type="filepath" name="third_party/subzero/bloat/README.chromium"
-                    desc="" />
-                <filteritem type="filepath" name="third_party/llvm-10.0/Android.bp"
-                    desc="" />
-                <filteritem type="filepath" name="third_party/SPIRV-Headers/BUILD.bazel"
-                    desc="" />
+                desc="Filters for compatibility,license header policies">  
                 <filteritem type="filepath" name="README.OpenSource"
                     desc="" />
             </filefilter>
             <filefilter name="defaultFilter">
                 <filteritem type="filepath" name="README.OpenSource"
+                    desc="" />
+                <filteritem type="filepath" name="tests/data/io/cosmos1650_yuv444_10bpc_p3pq.avif"
+                    desc="" />
+                <filteritem type="filepath" name="tests/data/io/kodim03_yuv420_8bpc.avif"
+                    desc="" />
+                <filteritem type="filepath" name="tests/data/io/kodim23_yuv420_8bpc.avif"
+                    desc="" />
+                <filteritem type="filepath" name="android_jni/gradle/wrapper/gradle-wrapper.jar"
+                    desc="" />
+                <filteritem type="filepath" name="tests/data/cosmos1650_yuv444_10bpc_p3pq.y4m"
                     desc="" />
             </filefilter>
         </filefilterlist>
