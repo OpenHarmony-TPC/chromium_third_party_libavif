@@ -7,14 +7,5 @@
         "Owner": "huangjiewen2@huawei.com",
         "Upstream URL": "https://chromium.googlesource.com/external/github.com/AOMediaCodec/libavif.git@91bc33a6bd761f70013d7f0f041262626e1d5cad",
         "Description": "第三方软件libavif"
-    },
-    {
-        "Name": "chromium:libavif",
-        "License": "Apache-2.0",
-        "License File": "LICENSE",
-        "Version Number": "91bc33a6bd761f70013d7f0f041262626e1d5cad",
-        "Owner": "huangjiewen2@huawei.com",
-        "Upstream URL": "https://chromium.googlesource.com/external/github.com/AOMediaCodec/libavif.git@91bc33a6bd761f70013d7f0f041262626e1d5cad",
-        "Description": "第三方软件libavif"
-    },
+    }
 ]
