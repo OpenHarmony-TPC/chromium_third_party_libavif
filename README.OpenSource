@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "libavif",
+        "License": "BSD-2-Clause",
+        "License File": "LICENSE",
+        "Version Number": "91bc33a6bd761f70013d7f0f041262626e1d5cad",
+        "Owner": "huangjiewen2@huawei.com",
+        "Upstream URL": "https://chromium.googlesource.com/external/github.com/AOMediaCodec/libavif.git@91bc33a6bd761f70013d7f0f041262626e1d5cad",
+        "Description": "一个轻量的库，支持 AVIF 的编码和解码"
+    }
+]
