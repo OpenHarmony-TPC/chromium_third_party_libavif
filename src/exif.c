@@ -91,42 +91,42 @@ avifResult avifImageExtractExifOrientationToIrotImir(avifImage * image)
             case 1: // The 0th row is at the visual top of the image, and the 0th column is the visual left-hand side.
                 image->transformFlags = otherFlags;
                 image->irot.angle = 0; // ignored
-                image->imir.mode = 0;  // ignored
+                image->imir.axis = 0;  // ignored
                 return AVIF_RESULT_OK;
             case 2: // The 0th row is at the visual top of the image, and the 0th column is the visual right-hand side.
                 image->transformFlags = otherFlags | AVIF_TRANSFORM_IMIR;
                 image->irot.angle = 0; // ignored
-                image->imir.mode = 1;
+                image->imir.axis = 1;
                 return AVIF_RESULT_OK;
             case 3: // The 0th row is at the visual bottom of the image, and the 0th column is the visual right-hand side.
                 image->transformFlags = otherFlags | AVIF_TRANSFORM_IROT;
                 image->irot.angle = 2;
-                image->imir.mode = 0; // ignored
+                image->imir.axis = 0; // ignored
                 return AVIF_RESULT_OK;
             case 4: // The 0th row is at the visual bottom of the image, and the 0th column is the visual left-hand side.
                 image->transformFlags = otherFlags | AVIF_TRANSFORM_IMIR;
                 image->irot.angle = 0; // ignored
-                image->imir.mode = 0;
+                image->imir.axis = 0;
                 return AVIF_RESULT_OK;
             case 5: // The 0th row is the visual left-hand side of the image, and the 0th column is the visual top.
                 image->transformFlags = otherFlags | AVIF_TRANSFORM_IROT | AVIF_TRANSFORM_IMIR;
                 image->irot.angle = 1; // applied before imir according to MIAF spec ISO/IEC 28002-12:2021 - section 7.3.6.7
-                image->imir.mode = 0;
+                image->imir.axis = 0;
                 return AVIF_RESULT_OK;
             case 6: // The 0th row is the visual right-hand side of the image, and the 0th column is the visual top.
                 image->transformFlags = otherFlags | AVIF_TRANSFORM_IROT;
                 image->irot.angle = 3;
-                image->imir.mode = 0; // ignored
+                image->imir.axis = 0; // ignored
                 return AVIF_RESULT_OK;
             case 7: // The 0th row is the visual right-hand side of the image, and the 0th column is the visual bottom.
                 image->transformFlags = otherFlags | AVIF_TRANSFORM_IROT | AVIF_TRANSFORM_IMIR;
                 image->irot.angle = 3; // applied before imir according to MIAF spec ISO/IEC 28002-12:2021 - section 7.3.6.7
-                image->imir.mode = 0;
+                image->imir.axis = 0;
                 return AVIF_RESULT_OK;
             case 8: // The 0th row is the visual left-hand side of the image, and the 0th column is the visual bottom.
                 image->transformFlags = otherFlags | AVIF_TRANSFORM_IROT;
                 image->irot.angle = 1;
-                image->imir.mode = 0; // ignored
+                image->imir.axis = 0; // ignored
                 return AVIF_RESULT_OK;
             default: // reserved
                 break;
@@ -138,13 +138,63 @@ avifResult avifImageExtractExifOrientationToIrotImir(avifImage * image)
     //   The 0th row is at the visual top of the image, and the 0th column is the visual left-hand side.
     image->transformFlags = otherFlags;
     image->irot.angle = 0; // ignored
-    image->imir.mode = 0;  // ignored
+    image->imir.axis = 0;  // ignored
     return AVIF_RESULT_OK;
 }
 
-void avifImageSetMetadataExif(avifImage * image, const uint8_t * exif, size_t exifSize)
+#if defined(AVIF_ENABLE_EXPERIMENTAL_MINI)
+uint8_t avifImageIrotImirToExifOrientation(const avifImage * image)
 {
-    avifRWDataSet(&image->exif, exif, exifSize);
+    if (!(image->transformFlags & AVIF_TRANSFORM_IROT) || image->irot.angle == 0) {
+        if (!(image->transformFlags & AVIF_TRANSFORM_IMIR)) {
+            return 1; // The 0th row is at the visual top of the image, and the 0th column is the visual left-hand side.
+        }
+        if (image->imir.axis == 0) {
+            return 4; // The 0th row is at the visual bottom of the image, and the 0th column is the visual left-hand side.
+        }
+        // image->imir.axis == 1
+        return 2; // The 0th row is at the visual top of the image, and the 0th column is the visual right-hand side.
+    }
+
+    if (image->irot.angle == 1) {
+        if (!(image->transformFlags & AVIF_TRANSFORM_IMIR)) {
+            return 8; // The 0th row is the visual left-hand side of the image, and the 0th column is the visual bottom.
+        }
+        if (image->imir.axis == 0) {
+            return 5; // The 0th row is the visual left-hand side of the image, and the 0th column is the visual top.
+        }
+        // image->imir.axis == 1
+        return 7; // The 0th row is the visual right-hand side of the image, and the 0th column is the visual bottom.
+    }
+
+    if (image->irot.angle == 2) {
+        if (!(image->transformFlags & AVIF_TRANSFORM_IMIR)) {
+            return 3; // The 0th row is at the visual bottom of the image, and the 0th column is the visual right-hand side.
+        }
+        if (image->imir.axis == 0) {
+            return 2; // The 0th row is at the visual top of the image, and the 0th column is the visual right-hand side.
+        }
+        // image->imir.axis == 1
+        return 4; // The 0th row is at the visual bottom of the image, and the 0th column is the visual left-hand side.
+    }
+
+    // image->irot.angle == 3
+    if (!(image->transformFlags & AVIF_TRANSFORM_IMIR)) {
+        return 6; // The 0th row is the visual right-hand side of the image, and the 0th column is the visual top.
+    }
+    if (image->imir.axis == 0) {
+        return 7; // The 0th row is the visual right-hand side of the image, and the 0th column is the visual bottom.
+    }
+    // image->imir.axis == 1
+    return 5; // The 0th row is the visual left-hand side of the image, and the 0th column is the visual top.
+}
+#endif // AVIF_ENABLE_EXPERIMENTAL_MINI
+
+avifResult avifImageSetMetadataExif(avifImage * image, const uint8_t * exif, size_t exifSize)
+{
+    AVIF_CHECKRES(avifRWDataSet(&image->exif, exif, exifSize));
     // Ignore any Exif parsing failure.
+    // TODO(wtc): Decide whether to ignore or return Exif parsing failures.
     (void)avifImageExtractExifOrientationToIrotImir(image);
+    return AVIF_RESULT_OK;
 }
