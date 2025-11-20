@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "chromium:libavif",
+        "License": "BSD-2-Clause",
+        "License File": "LICENSE",
+        "Version Number": "1cdeff7ecf456492c47cf48fc0cef6591cdc95da",
+        "Owner": "huamengzheng@huawei.com",
+        "Upstream URL": "https://chromium.googlesource.com/external/github.com/AOMediaCodec/libavif.git@1cdeff7ecf456492c47cf48fc0cef6591cdc95da",
+        "Description": "第三方软件libavif"
+    }
+]
